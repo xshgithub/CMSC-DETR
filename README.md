@@ -1,4 +1,4 @@
-# MSCNet:Cross-modal Structural Consistency for Ocean Eddy Detection
+# CMSC-DETR:A Cross-Modal Structure-Consistency-Preserving Detection Transformer for Ocean Eddy Detection
 This is the implementation of paper: Cross-modal Structural Consistency for Ocean Eddy Detection.
 > ⚠ **Note:** Note: The source code is currently incomplete and will be fully released once the manuscript is accepted by the journal.
 ---
@@ -9,8 +9,8 @@ Experiments on a multimodal ocean eddy [dataset](https://github.com/huanglab-res
 * The code are built upon the official [DQ-DETR](https://github.com/hoiliu-0801/DQ-DETR) repository.
 
 ```sh
-conda create -n mscnet python=3.9 --y
-conda activate mscnet
+conda create -n CMSC-DETR python=3.9 --y
+conda activate CMSC-DETR
 bash install.sh
 ```
 
