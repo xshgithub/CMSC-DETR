@@ -92,7 +92,7 @@ def save_detection_visualization(image_path, image_id, prediction, gt_boxes,
 
 def compute_per_image_ap(coco_eval):
     """
-    从 COCOeval 中提取每张图的 AP（近似）
+    Extract per-image AP from COCOeval (approximate)
     """
     img_ap = {}
 
@@ -111,7 +111,7 @@ def compute_per_image_ap(coco_eval):
         if len(dtScores) == 0:
             continue
 
-        # 简化 precision 计算
+        # simplified precision computation
         matches = (dtMatches > 0).sum()
         precision = matches / len(dtScores)
 
@@ -120,7 +120,7 @@ def compute_per_image_ap(coco_eval):
 
         img_ap[img_id].append(precision)
 
-    # 求平均
+    # take the average
     img_ap = {k: np.mean(v) for k, v in img_ap.items()}
     return img_ap
 
@@ -131,13 +131,13 @@ import numpy as np
 
 
 def get_color_by_label(label):
-    """根据类别返回颜色"""
+    """Return a color based on the label."""
     if int(label) == 0:
-        return (0, 0, 255)   # 红
+        return (0, 0, 255)   # red
     elif int(label) == 1:
-        return (255, 0, 0)   # 蓝
+        return (255, 0, 0)   # blue
     else:
-        return (0, 255, 0)   # 其他类别 → 绿
+        return (0, 255, 0)   # other classes -> green
 
 
 def visualize_topk_split_gt_pred(dataset, predictions, img_ap, save_dir,
@@ -168,7 +168,7 @@ def visualize_topk_split_gt_pred(dataset, predictions, img_ap, save_dir,
         h, w = img.shape[:2]
 
         # =========================
-        # 1️⃣ GT 图
+        # 1) GT image
         # =========================
         img_gt = img.copy()
 
@@ -178,7 +178,7 @@ def visualize_topk_split_gt_pred(dataset, predictions, img_ap, save_dir,
         for box, label in zip(gt_boxes, gt_labels):
             box = np.array(box)
 
-            # 🔥 关键：如果是归一化 → 转像素
+            # critical: convert normalized coordinates to pixels
             if box.max() <= 1.0:
                 cx, cy, cw, ch = box
                 cx = cx * w
@@ -209,7 +209,7 @@ def visualize_topk_split_gt_pred(dataset, predictions, img_ap, save_dir,
         cv2.imwrite(gt_save_path, img_gt)
 
         # =========================
-        # 2️⃣ Pred 图
+        # 2) Pred image
         # =========================
         img_pred = img.copy()
 
@@ -217,7 +217,7 @@ def visualize_topk_split_gt_pred(dataset, predictions, img_ap, save_dir,
         scores = pred_entry['scores']
         labels = pred_entry['labels']
 
-        # 排序
+        # sort
         order = np.argsort(scores)[::-1]
         boxes = boxes[order]
         scores = scores[order]
@@ -244,5 +244,5 @@ def visualize_topk_split_gt_pred(dataset, predictions, img_ap, save_dir,
         cv2.imwrite(pred_save_path, img_pred)
 
     print(f"[INFO] Done!")
-    print(f"  GT   → {gt_dir}")
-    print(f"  Pred → {pred_dir}")
+    print(f"  GT   -> {gt_dir}")
+    print(f"  Pred -> {pred_dir}")

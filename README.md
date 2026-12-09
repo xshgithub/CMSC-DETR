@@ -113,13 +113,13 @@ This project is released under the [MIT License](LICENSE). Portions of the code 
 
 ## Citation
 
-If you use this code, please cite the paper (update the journal volume/pages once available):
+If you use this code, please cite the paper. The manuscript is currently under review; update the journal, volume, and pages once it is published.
 
 ```bibtex
-@article{xue2026cmsc,
+@misc{xue2026cmsc,
   title={CMSC-DETR: A Cross-Modal Structure-Consistency-Preserving Detection Transformer for Ocean Eddy Detection},
   author={Xue, Shuhao and Huo, Yadong and Wang, Xiaodong and Huang, Lei},
-  journal={Computers \& Geosciences},
+  note={Manuscript under review at Computers \& Geosciences},
   year={2026}
 }
 ```

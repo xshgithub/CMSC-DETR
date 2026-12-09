@@ -33,9 +33,9 @@ def train_one_epoch(model: torch.nn.Module, criterion: torch.nn.Module,
                     wo_class_error=False, lr_scheduler=None, args=None, logger=None, ema_m=None):
     def debug_once(model, samples, targets=None):
         device = next(model.parameters()).device
-        model.eval()  # 只查看值，不改变模型
+        model.eval()  # evaluation only, does not modify the model
         with torch.no_grad():
-            # 如果你的 samples 是 NestedTensor，按原方式传入
+            # if samples is a NestedTensor, pass it through unchanged
             features, poss = model.backbone(samples)
             print("=== BACKBONE FEATURES ===")
             for i, feat in enumerate(features):
@@ -337,16 +337,16 @@ def evaluate(model, criterion, postprocessors, data_loader, base_ds, device, out
         #     h, w = target["size"]
         #     scale_fct = torch.tensor([w, h, w, h], device=output['boxes'].device)
         #
-        #     # 将 target bbox 从归一化 xyxy -> xywh 像素
+        #     # convert target bbox from normalized xyxy -> xywh pixels
         #     target_boxes = target['boxes'] * scale_fct  # xyxy
         #     x_min, y_min, x_max, y_max = target_boxes.unbind(1)
         #     target['boxes'] = torch.stack([x_min, y_min, x_max - x_min, y_max - y_min], dim=1)  # xywh
         #
-        #     # 将 output bbox 转为 xywh pixel（CocoEvaluator 内部也会做）
-        #     output_boxes = output['boxes']  # 已经是像素 xyxy
-        #     output['boxes'] = output_boxes  # 不用改，内部会 convert_to_xywh
+        #     # convert output bbox to xywh pixels (CocoEvaluator does this internally too)
+        #     output_boxes = output['boxes']  # already pixel xyxy
+        #     output['boxes'] = output_boxes  # no change needed, it converts to xywh internally
         #
-        #     # 构建 image_id -> prediction dict
+        #     # build image_id -> prediction dict
         #     res[target['image_id'].item()] = output
 
         res = {target['image_id'].item(): output for target, output in zip(targets, results)}
@@ -355,7 +355,7 @@ def evaluate(model, criterion, postprocessors, data_loader, base_ds, device, out
             for target, output in zip(targets, results):
                 img_id = target['image_id'].item()
 
-                # 🔥 获取图片路径（关键）
+                # get the image path (critical)
                 if "image_path" in target:
                     img_path = target["image_path"]
                 elif "file_name" in target:
