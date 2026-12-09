@@ -1,0 +1,16 @@
+numpy
+scipy
+Pillow
+opencv-python
+matplotlib
+PyYAML
+termcolor
+addict
+yapf
+timm
+submitit
+pytorch-wavelets
+
+# COCO evaluation tooling (requires git)
+git+https://github.com/cocodataset/cocoapi.git#subdirectory=PythonAPI&egg=pycocotools
+git+https://github.com/cocodataset/panopticapi.git#egg=panopticapi
